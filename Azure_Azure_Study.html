@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azure Services — Field Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f4efe6;
+  --paper-2: #ebe5d8;
+  --ink: #0f1b2d;
+  --ink-2: #1f2d44;
+  --ink-soft: #4a5468;
+  --ink-faint: #8b8674;
+  --line: #c9c2b1;
+  --line-soft: #d9d3c3;
+  --accent: #0a5cd6;
+  --accent-deep: #033a8c;
+  --accent-cyan: #00a3c4;
+  --warn: #b8472a;
+  --good: #2f7a3e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Manrope', -apple-system, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 15px;
+  background-image:
+    linear-gradient(rgba(15, 27, 45, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 27, 45, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: -1px -1px;
+  min-height: 100vh;
+}
+
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+
+/* ============ HEADER ============ */
+header.masthead {
+  border-bottom: 2px solid var(--ink);
+  padding: 36px 0 24px;
+  background: var(--paper);
+  position: relative;
+}
+
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--ink-soft);
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+
+.masthead-top .dot {
+  display: inline-block;
+  width: 7px; height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+h1.title {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-size: clamp(48px, 7vw, 92px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+h1.title em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--accent-deep);
+}
+
+.tagline {
+  font-family: 'Fraunces', serif;
+  font-size: 19px;
+  font-style: italic;
+  color: var(--ink-soft);
+  max-width: 720px;
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 40px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.meta-row strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ============ CONTROLS ============ */
+.controls {
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+  padding: 16px 0;
+  z-index: 50;
+  margin-bottom: 32px;
+  backdrop-filter: blur(8px);
+}
+
+.controls-inner {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 260px;
+  position: relative;
+}
+
+.search-box input {
+  width: 100%;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  padding: 12px 16px 12px 42px;
+  background: var(--paper-2);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  outline: none;
+  transition: all 0.2s;
+}
+
+.search-box input:focus {
+  background: #fff;
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+.search-box::before {
+  content: '⌕';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.result-count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.result-count strong { color: var(--accent-deep); font-weight: 600; }
+
+/* ============ CATEGORY NAV ============ */
+.category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 40px;
+}
+
+.cat-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+
+.cat-pill:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.cat-pill.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ============ CATEGORY SECTION ============ */
+.category-section {
+  margin-bottom: 56px;
+  scroll-margin-top: 100px;
+}
+
+.category-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.category-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ink-soft);
+}
+
+.category-name {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.category-name em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-deep);
+}
+
+.category-blurb {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink-soft);
+  max-width: 480px;
+  text-align: right;
+  line-height: 1.5;
+}
+
+/* ============ CARD GRID ============ */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 0;
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+}
+
+.service-card {
+  position: relative;
+  padding: 22px 22px 64px;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.15s;
+  display: flex;
+  flex-direction: column;
+  min-height: 240px;
+}
+
+.service-card:hover {
+  background: #fff;
+  z-index: 2;
+}
+
+.service-card.hidden {
+  display: none;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.service-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-faint);
+  letter-spacing: 0.1em;
+}
+
+.service-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 3px 7px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.tag-paas { color: #6b3aa8; }
+.tag-iaas { color: #b8472a; }
+.tag-saas { color: #2f7a3e; }
+.tag-faas { color: #0a5cd6; }
+.tag-managed { color: #c87800; }
+
+.service-name {
+  font-family: 'Fraunces', serif;
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.service-desc {
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.55;
+  margin-bottom: 14px;
+}
+
+.usecase-block {
+  background: var(--paper-2);
+  border-left: 2px solid var(--accent);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.usecase-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-deep);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.card-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 14px 22px;
+  border-top: 1px dashed var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.doc-link {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-deep);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.15s;
+  border-bottom: 1px solid transparent;
+}
+
+.doc-link:hover {
+  border-bottom-color: var(--accent-deep);
+}
+
+.doc-link::after {
+  content: ' →';
+  transition: transform 0.15s;
+  display: inline-block;
+}
+
+.doc-link:hover::after {
+  transform: translateX(3px);
+}
+
+.card-id {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink-faint);
+  letter-spacing: 0.08em;
+}
+
+/* ============ EMPTY STATE ============ */
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 80px 20px;
+  border: 1px dashed var(--line);
+}
+
+.empty-state.show { display: block; }
+
+.empty-state h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+.empty-state p {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+}
+
+/* ============ LEGEND ============ */
+.legend {
+  background: var(--paper-2);
+  border: 1px solid var(--ink);
+  padding: 24px 28px;
+  margin-bottom: 48px;
+}
+
+.legend-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+
+.legend-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px 28px;
+}
+
+.legend-item {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 13px;
+}
+
+.legend-item .service-tag {
+  flex-shrink: 0;
+}
+
+.legend-item-text {
+  color: var(--ink-2);
+  line-height: 1.4;
+}
+
+/* ============ FOOTER ============ */
+footer.bottom {
+  border-top: 2px solid var(--ink);
+  padding: 32px 0 48px;
+  margin-top: 64px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 24px;
+}
+
+.footer-block h4 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--ink-soft);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.footer-block p, .footer-block a {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.6;
+  text-decoration: none;
+  display: block;
+}
+
+.footer-block a:hover { color: var(--accent-deep); }
+
+.footer-base {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 768px) {
+  .wrap { padding: 0 20px; }
+  .category-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .category-blurb { text-align: left; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .card-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="masthead-top">
+      <span><span class="dot"></span>Vol. 01 · Microsoft Azure</span>
+      <span>Field Reference / Catalog</span>
+    </div>
+    <h1 class="title">The Arun Azure <em>Atlas</em>.</h1>
+    <p class="tagline">A working catalog of Microsoft Azure — Azure publishes 200+ products in its marketing catalog; this reference covers the 151 services most organizations actually evaluate and adopt, organized across 16 categories. Built for the engineer deciding what to use.</p>
+    <div class="meta-row">
+      <span><strong>151</strong> Services</span>
+      <span><strong>16</strong> Categories</span>
+      <span>Audience: <strong>Architects · Engineers · Decision-makers</strong></span>
+      <span>Source: <strong>learn.microsoft.com</strong></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="controls">
+    <div class="controls-inner">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="search services — try 'database', 'vm', 'serverless', 'kubernetes'...">
+      </div>
+      <span class="result-count"><strong id="visibleCount">151</strong> shown</span>
+    </div>
+  </div>
+
+  <nav class="category-nav" id="categoryNav">
+    <button class="cat-pill active" data-cat="all">All</button>
+    <button class="cat-pill" data-cat="compute">Compute</button>
+    <button class="cat-pill" data-cat="storage">Storage</button>
+    <button class="cat-pill" data-cat="database">Databases</button>
+    <button class="cat-pill" data-cat="networking">Networking</button>
+    <button class="cat-pill" data-cat="security">Security & Identity</button>
+    <button class="cat-pill" data-cat="integration">Integration</button>
+    <button class="cat-pill" data-cat="ai">AI & ML</button>
+    <button class="cat-pill" data-cat="analytics">Analytics</button>
+    <button class="cat-pill" data-cat="devops">DevOps</button>
+    <button class="cat-pill" data-cat="monitoring">Monitoring</button>
+    <button class="cat-pill" data-cat="iot">IoT</button>
+    <button class="cat-pill" data-cat="migration">Hybrid & Migration</button>
+    <button class="cat-pill" data-cat="web">Web & Mobile</button>
+    <button class="cat-pill" data-cat="mixedreality">Mixed Reality</button>
+    <button class="cat-pill" data-cat="gaming">Gaming</button>
+    <button class="cat-pill" data-cat="specialized">Industry & Specialized</button>
+  </nav>
+
+  <div class="legend">
+    <div class="legend-title">— Legend / Service Models</div>
+    <div class="legend-items">
+      <div class="legend-item"><span class="service-tag tag-iaas">IaaS</span><span class="legend-item-text">Infrastructure-as-a-Service — you manage OS and apps</span></div>
+      <div class="legend-item"><span class="service-tag tag-paas">PaaS</span><span class="legend-item-text">Platform-as-a-Service — focus only on code</span></div>
+      <div class="legend-item"><span class="service-tag tag-faas">FaaS</span><span class="legend-item-text">Functions-as-a-Service — event-driven, serverless</span></div>
+      <div class="legend-item"><span class="service-tag tag-saas">SaaS</span><span class="legend-item-text">Software-as-a-Service — ready-to-use application</span></div>
+      <div class="legend-item"><span class="service-tag tag-managed">Managed</span><span class="legend-item-text">Fully managed Azure-native service</span></div>
+    </div>
+  </div>
+
+  <div id="catalog">
+    <!-- Category sections injected by JS -->
+  </div>
+
+  <div class="empty-state" id="emptyState">
+    <h3>Nothing in this slice.</h3>
+    <p>Try a broader search term or reset the category filter.</p>
+  </div>
+
+</div>
+
+<footer class="bottom">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-block">
+        <h4>— About this reference</h4>
+        <p>A curated catalog of Azure services with intent: each card explains what the service is, when you'd actually reach for it, and links to the canonical Microsoft documentation. Use it as a starting map, then drill into the official docs for pricing, SLAs, and regional availability before committing.</p>
+      </div>
+      <div class="footer-block">
+        <h4>— Decision starting points</h4>
+        <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/compute-decision-tree" target="_blank" rel="noopener">Compute decision tree ↗</a>
+        <a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/data-store-decision-tree" target="_blank" rel="noopener">Data store decision tree ↗</a>
+        <a href="https://learn.microsoft.com/en-us/azure/architecture/" target="_blank" rel="noopener">Azure Architecture Center ↗</a>
+        <a href="https://learn.microsoft.com/en-us/azure/well-architected/" target="_blank" rel="noopener">Well-Architected Framework ↗</a>
+      </div>
+      <div class="footer-block">
+        <h4>— Pricing & limits</h4>
+        <a href="https://azure.microsoft.com/en-us/pricing/calculator/" target="_blank" rel="noopener">Pricing calculator ↗</a>
+        <a href="https://azure.microsoft.com/en-us/pricing/tco/calculator/" target="_blank" rel="noopener">TCO calculator ↗</a>
+        <a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/azure-subscription-service-limits" target="_blank" rel="noopener">Service limits & quotas ↗</a>
+        <a href="https://azure.microsoft.com/en-us/explore/global-infrastructure/products-by-region/" target="_blank" rel="noopener">Products by region ↗</a>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>Azure Atlas / Field Reference</span>
+      <span>Compiled 2026 · For orientation, not endorsement</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// SERVICE CATALOG DATA
+// ============================================================
+const CATEGORIES = [
+  {
+    id: 'compute',
+    label: 'I.',
+    name: 'Compute',
+    italic: 'Compute',
+    blurb: 'Where your code actually runs — from full VMs to event-triggered functions.'
+  },
+  {
+    id: 'storage',
+    label: 'II.',
+    name: 'Storage',
+    italic: 'Storage',
+    blurb: 'Files, blobs, queues, disks — the durable places data lives at rest.'
+  },
+  {
+    id: 'database',
+    label: 'III.',
+    name: 'Databases',
+    italic: 'Databases',
+    blurb: 'Relational, NoSQL, in-memory — managed engines so you don\'t run them yourself.'
+  },
+  {
+    id: 'networking',
+    label: 'IV.',
+    name: 'Networking',
+    italic: 'Networking',
+    blurb: 'The wiring: virtual networks, load balancers, gateways, DNS, edge delivery.'
+  },
+  {
+    id: 'security',
+    label: 'V.',
+    name: 'Security & Identity',
+    italic: 'Identity',
+    blurb: 'Who can do what, where secrets live, what threats are watching.'
+  },
+  {
+    id: 'integration',
+    label: 'VI.',
+    name: 'Integration',
+    italic: 'Integration',
+    blurb: 'Glue between systems — workflows, message buses, event routing, APIs.'
+  },
+  {
+    id: 'ai',
+    label: 'VII.',
+    name: 'AI & Machine Learning',
+    italic: 'Intelligence',
+    blurb: 'From prebuilt cognitive APIs to full ML lifecycle and GPT models.'
+  },
+  {
+    id: 'analytics',
+    label: 'VIII.',
+    name: 'Analytics & Big Data',
+    italic: 'Analytics',
+    blurb: 'Move it, store it, query it — pipelines and warehouses for scale.'
+  },
+  {
+    id: 'devops',
+    label: 'IX.',
+    name: 'DevOps & Developer Tools',
+    italic: 'DevOps',
+    blurb: 'Source control, pipelines, artifacts, boards — the path from commit to prod.'
+  },
+  {
+    id: 'monitoring',
+    label: 'X.',
+    name: 'Management & Monitoring',
+    italic: 'Operations',
+    blurb: 'Observability, cost control, automation — keeping the lights on.'
+  },
+  {
+    id: 'iot',
+    label: 'XI.',
+    name: 'Internet of Things',
+    italic: 'IoT',
+    blurb: 'Connect, ingest, model and secure fleets of devices at the edge.'
+  },
+  {
+    id: 'migration',
+    label: 'XII.',
+    name: 'Hybrid & Migration',
+    italic: 'Hybrid',
+    blurb: 'Bring the cloud to existing servers, or move existing workloads in.'
+  },
+  {
+    id: 'web',
+    label: 'XIII.',
+    name: 'Web & Mobile',
+    italic: 'Frontends',
+    blurb: 'Static sites, realtime channels, messaging — what users actually touch.'
+  },
+  {
+    id: 'mixedreality',
+    label: 'XIV.',
+    name: 'Mixed Reality',
+    italic: 'Reality',
+    blurb: 'Spatial computing — 3D rendering, anchors, and persistence for AR/VR/MR apps.'
+  },
+  {
+    id: 'gaming',
+    label: 'XV.',
+    name: 'Gaming',
+    italic: 'Gaming',
+    blurb: 'Backend services for live games — accounts, matchmaking, leaderboards, economies.'
+  },
+  {
+    id: 'specialized',
+    label: 'XVI.',
+    name: 'Industry & Specialized',
+    italic: 'Specialized',
+    blurb: 'Domain-specific clouds — health, energy, telecom, sustainability, quantum.'
+  }
+];
+
+const SERVICES = [
+  // ============ COMPUTE ============
+  {
+    cat: 'compute', code: 'AZ-101', tag: 'IaaS',
+    name: 'Virtual Machines',
+    desc: 'On-demand, scalable Windows or Linux virtual servers in the cloud with full OS-level control.',
+    use: 'Host websites & traditional applications, lift-and-shift legacy workloads, run any software a physical server would run, custom dev/test environments.',
+    doc: 'https://learn.microsoft.com/en-us/azure/virtual-machines/'
+  },
+  {
+    cat: 'compute', code: 'AZ-102', tag: 'PaaS',
+    name: 'App Service',
+    desc: 'Fully managed platform for hosting web apps, REST APIs, and mobile backends in .NET, Java, Node, Python, PHP, or Ruby.',
+    use: 'Deploy web applications without managing servers, OS patches, or runtime updates — ideal for typical company websites and APIs.',
+    doc: 'https://learn.microsoft.com/en-us/azure/app-service/'
+  },
+  {
+    cat: 'compute', code: 'AZ-103', tag: 'FaaS',
+    name: 'Azure Functions',
+    desc: 'Serverless compute that runs small pieces of code in response to events — no infrastructure to manage, pay per execution.',
+    use: 'Automation tasks, processing files on upload, responding to HTTP requests, scheduled jobs, glue code between services.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-functions/'
+  },
+  {
+    cat: 'compute', code: 'AZ-104', tag: 'Managed',
+    name: 'Azure Kubernetes Service (AKS)',
+    desc: 'Fully managed Kubernetes service that handles the control plane for you — you bring containers and manifests.',
+    use: 'Run containerized microservices at scale, modernize legacy apps into containers, multi-tenant SaaS platforms.',
+    doc: 'https://learn.microsoft.com/en-us/azure/aks/'
+  },
+  {
+    cat: 'compute', code: 'AZ-105', tag: 'Managed',
+    name: 'Container Instances (ACI)',
+    desc: 'Run a single container in Azure without orchestrating a cluster — simplest way to put a container in the cloud.',
+    use: 'Quick batch jobs in containers, build agents, event-driven tasks too small to justify Kubernetes.',
+    doc: 'https://learn.microsoft.com/en-us/azure/container-instances/'
+  },
+  {
+    cat: 'compute', code: 'AZ-106', tag: 'Managed',
+    name: 'Container Apps',
+    desc: 'Serverless container platform built on Kubernetes & KEDA — autoscales to zero, no cluster to manage.',
+    use: 'Microservices and event-driven container workloads when you want Kubernetes power without operating Kubernetes.',
+    doc: 'https://learn.microsoft.com/en-us/azure/container-apps/'
+  },
+  {
+    cat: 'compute', code: 'AZ-107', tag: 'IaaS',
+    name: 'Virtual Machine Scale Sets',
+    desc: 'Group of identical, load-balanced VMs that automatically scale based on demand or schedule.',
+    use: 'Stateless workloads needing horizontal scale: large web tiers, big-data parallel processing, container hosts.',
+    doc: 'https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/'
+  },
+  {
+    cat: 'compute', code: 'AZ-108', tag: 'Managed',
+    name: 'Azure Batch',
+    desc: 'Run large-scale parallel and high-performance computing (HPC) jobs across pools of VMs without managing the scheduler.',
+    use: 'Monte Carlo simulations, media transcoding, scientific computing, render farms, financial risk modeling.',
+    doc: 'https://learn.microsoft.com/en-us/azure/batch/'
+  },
+  {
+    cat: 'compute', code: 'AZ-109', tag: 'IaaS',
+    name: 'Azure Virtual Desktop',
+    desc: 'Cloud-hosted Windows desktops and apps (formerly Windows Virtual Desktop) — full multi-session Windows in the browser.',
+    use: 'Remote workforce desktops, secure BYOD access, contractor/temporary worker environments, regulated industries.',
+    doc: 'https://learn.microsoft.com/en-us/azure/virtual-desktop/'
+  },
+
+  // ============ STORAGE ============
+  {
+    cat: 'storage', code: 'AZ-201', tag: 'Managed',
+    name: 'Blob Storage',
+    desc: 'Massively scalable object storage for unstructured data — images, video, documents, backups, logs of any size.',
+    use: 'Store files and unstructured data, host static website assets, data lake foundation, backup target, media streaming.',
+    doc: 'https://learn.microsoft.com/en-us/azure/storage/blobs/'
+  },
+  {
+    cat: 'storage', code: 'AZ-202', tag: 'Managed',
+    name: 'Azure Files',
+    desc: 'Fully managed file shares accessible via SMB and NFS protocols — looks and acts like a network drive.',
+    use: 'Lift-and-shift apps expecting a file share, shared config across VMs, replace on-prem file servers.',
+    doc: 'https://learn.microsoft.com/en-us/azure/storage/files/'
+  },
+  {
+    cat: 'storage', code: 'AZ-203', tag: 'IaaS',
+    name: 'Managed Disks',
+    desc: 'Block-level storage volumes (SSD/HDD) attached to Azure VMs — managed, replicated, encrypted by default.',
+    use: 'OS and data disks for VMs, database storage requiring low-latency block IO, persistent volumes for AKS.',
+    doc: 'https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview'
+  },
+  {
+    cat: 'storage', code: 'AZ-204', tag: 'Managed',
+    name: 'Queue Storage',
+    desc: 'Simple message queue for storing large numbers of messages, retrieved asynchronously by app components.',
+    use: 'Decouple producers from consumers, smooth traffic spikes, simple background job queues at low cost.',
+    doc: 'https://learn.microsoft.com/en-us/azure/storage/queues/'
+  },
+  {
+    cat: 'storage', code: 'AZ-205', tag: 'Managed',
+    name: 'Table Storage',
+    desc: 'NoSQL key-value store for semi-structured data — cheap, schema-less, massively scalable.',
+    use: 'Storing TB of structured non-relational data: user metadata, device info, audit logs at low cost.',
+    doc: 'https://learn.microsoft.com/en-us/azure/storage/tables/'
+  },
+  {
+    cat: 'storage', code: 'AZ-206', tag: 'Managed',
+    name: 'Data Lake Storage Gen2',
+    desc: 'Hierarchical namespace built on top of Blob Storage — optimized for big-data analytics workloads.',
+    use: 'Data lake foundation, store both raw and curated analytics data, source for Synapse / Databricks / HDInsight.',
+    doc: 'https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction'
+  },
+  {
+    cat: 'storage', code: 'AZ-207', tag: 'Managed',
+    name: 'Azure Backup',
+    desc: 'Cloud-based backup service for VMs, SQL, files, and on-prem servers with retention and recovery.',
+    use: 'Centralized backup for hybrid estates, ransomware protection, compliance-driven long-term retention.',
+    doc: 'https://learn.microsoft.com/en-us/azure/backup/'
+  },
+
+  // ============ DATABASE ============
+  {
+    cat: 'database', code: 'AZ-301', tag: 'PaaS',
+    name: 'Azure SQL Database',
+    desc: 'Fully managed relational SQL Server database — patches, backups, HA all handled by Azure.',
+    use: 'New cloud-native apps needing SQL Server, modern OLTP workloads, when you want SQL without managing the engine.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-sql/database/'
+  },
+  {
+    cat: 'database', code: 'AZ-302', tag: 'PaaS',
+    name: 'SQL Managed Instance',
+    desc: 'Nearly 100% SQL Server feature compatibility (Agent, CLR, cross-DB queries) as a managed service inside a VNet.',
+    use: 'Lift-and-shift existing on-prem SQL Server databases with minimal changes — the bridge between IaaS and full PaaS.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/'
+  },
+  {
+    cat: 'database', code: 'AZ-303', tag: 'IaaS',
+    name: 'SQL Server on Azure VMs',
+    desc: 'Full SQL Server installed on Azure VMs — total control, total responsibility for patching and HA.',
+    use: 'Legacy apps requiring specific SQL versions or OS access, custom HA topologies, full sysadmin control.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/'
+  },
+  {
+    cat: 'database', code: 'AZ-304', tag: 'PaaS',
+    name: 'Azure Cosmos DB',
+    desc: 'Globally distributed, multi-model NoSQL database with single-digit-ms latency and 99.999% SLA.',
+    use: 'Global apps needing low-latency reads/writes everywhere, IoT telemetry, gaming leaderboards, large catalogs, AI agent memory.',
+    doc: 'https://learn.microsoft.com/en-us/azure/cosmos-db/'
+  },
+  {
+    cat: 'database', code: 'AZ-305', tag: 'PaaS',
+    name: 'Azure Database for PostgreSQL',
+    desc: 'Fully managed community PostgreSQL with flexible-server deployment — HA, backups, patching included.',
+    use: 'Open-source PostgreSQL workloads moving to the cloud, modern web/app backends, JSON-heavy applications.',
+    doc: 'https://learn.microsoft.com/en-us/azure/postgresql/'
+  },
+  {
+    cat: 'database', code: 'AZ-306', tag: 'PaaS',
+    name: 'Azure Database for MySQL',
+    desc: 'Fully managed MySQL community edition with flexible-server option for advanced control.',
+    use: 'LAMP-stack apps, WordPress at scale, existing MySQL workloads needing a managed home.',
+    doc: 'https://learn.microsoft.com/en-us/azure/mysql/'
+  },
+  {
+    cat: 'database', code: 'AZ-307', tag: 'PaaS',
+    name: 'Azure Cache for Redis',
+    desc: 'Managed in-memory data store based on open-source Redis — sub-millisecond response times.',
+    use: 'Caching layer for web apps, session store, real-time leaderboards, distributed locking, queue/pub-sub.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/'
+  },
+  {
+    cat: 'database', code: 'AZ-308', tag: 'Managed',
+    name: 'Database Migration Service',
+    desc: 'Guided migration tooling that moves on-prem SQL, MySQL, PostgreSQL, MongoDB etc. into Azure.',
+    use: 'Plan and execute database migrations with minimal downtime, schema/data validation, online cutover.',
+    doc: 'https://learn.microsoft.com/en-us/azure/dms/'
+  },
+
+  // ============ NETWORKING ============
+  {
+    cat: 'networking', code: 'AZ-401', tag: 'Managed',
+    name: 'Virtual Network (VNet)',
+    desc: 'Your private network in Azure — define address space, subnets, route tables, and isolate resources.',
+    use: 'Foundation for every multi-tier architecture, segment workloads, connect to on-prem securely.',
+    doc: 'https://learn.microsoft.com/en-us/azure/virtual-network/'
+  },
+  {
+    cat: 'networking', code: 'AZ-402', tag: 'Managed',
+    name: 'Azure Load Balancer',
+    desc: 'Layer-4 (TCP/UDP) load balancer distributing traffic across healthy VMs at very high throughput.',
+    use: 'Internal or public load balancing for VM-based workloads where you need raw L4 performance.',
+    doc: 'https://learn.microsoft.com/en-us/azure/load-balancer/'
+  },
+  {
+    cat: 'networking', code: 'AZ-403', tag: 'Managed',
+    name: 'Application Gateway',
+    desc: 'Layer-7 (HTTP/HTTPS) load balancer with built-in Web Application Firewall (WAF).',
+    use: 'Route web traffic by URL path or host header, terminate SSL, protect web apps against OWASP Top 10.',
+    doc: 'https://learn.microsoft.com/en-us/azure/application-gateway/'
+  },
+  {
+    cat: 'networking', code: 'AZ-404', tag: 'Managed',
+    name: 'Azure Front Door',
+    desc: 'Global edge platform combining CDN, WAF, global load balancing, and acceleration in one product.',
+    use: 'Multi-region web apps needing global low latency, edge caching, DDoS-resilient public entry point.',
+    doc: 'https://learn.microsoft.com/en-us/azure/frontdoor/'
+  },
+  {
+    cat: 'networking', code: 'AZ-405', tag: 'Managed',
+    name: 'Azure DNS',
+    desc: 'Host your DNS zones in Azure with high availability and integration to other Azure services.',
+    use: 'Authoritative DNS for your domains, private DNS within VNets, alias records pointing to Azure resources.',
+    doc: 'https://learn.microsoft.com/en-us/azure/dns/'
+  },
+  {
+    cat: 'networking', code: 'AZ-406', tag: 'Managed',
+    name: 'VPN Gateway',
+    desc: 'Encrypted site-to-site or point-to-site IPsec/IKE tunnels between on-prem and Azure VNets.',
+    use: 'Connect office networks to Azure, secure remote employee access, hybrid cloud over the public internet.',
+    doc: 'https://learn.microsoft.com/en-us/azure/vpn-gateway/'
+  },
+  {
+    cat: 'networking', code: 'AZ-407', tag: 'Managed',
+    name: 'ExpressRoute',
+    desc: 'Private, dedicated fiber connection between your on-prem network and Azure — bypasses the public internet.',
+    use: 'High-throughput hybrid cloud, regulatory requirements forbidding internet transit, predictable low latency.',
+    doc: 'https://learn.microsoft.com/en-us/azure/expressroute/'
+  },
+  {
+    cat: 'networking', code: 'AZ-408', tag: 'Managed',
+    name: 'Traffic Manager',
+    desc: 'DNS-based global traffic routing — sends users to the closest or healthiest endpoint.',
+    use: 'Active-active or active-passive multi-region deployments, geographic routing, fast failover via DNS.',
+    doc: 'https://learn.microsoft.com/en-us/azure/traffic-manager/'
+  },
+  {
+    cat: 'networking', code: 'AZ-409', tag: 'Managed',
+    name: 'Azure Firewall',
+    desc: 'Managed stateful, cloud-native network firewall protecting Azure VNet resources with threat intelligence.',
+    use: 'Centralized egress/ingress filtering, hub-and-spoke security perimeter, FQDN-based rules.',
+    doc: 'https://learn.microsoft.com/en-us/azure/firewall/'
+  },
+  {
+    cat: 'networking', code: 'AZ-410', tag: 'Managed',
+    name: 'Azure Bastion',
+    desc: 'Browser-based, jumpbox-free RDP/SSH access to VMs without exposing public IPs.',
+    use: 'Securely administer VMs without opening management ports to the internet, no jumpbox infrastructure.',
+    doc: 'https://learn.microsoft.com/en-us/azure/bastion/'
+  },
+  {
+    cat: 'networking', code: 'AZ-411', tag: 'Managed',
+    name: 'Azure CDN',
+    desc: 'Content Delivery Network caching static assets at edge POPs around the world.',
+    use: 'Speed up global delivery of static web content, video streaming, software downloads, image libraries.',
+    doc: 'https://learn.microsoft.com/en-us/azure/cdn/'
+  },
+
+  // ============ SECURITY ============
+  {
+    cat: 'security', code: 'AZ-501', tag: 'Managed',
+    name: 'Microsoft Entra ID',
+    desc: 'Cloud identity and access management (formerly Azure Active Directory) — users, groups, SSO, MFA, conditional access.',
+    use: 'Identity backbone for all Azure & Microsoft 365 services, SSO into thousands of SaaS apps, enforce MFA org-wide.',
+    doc: 'https://learn.microsoft.com/en-us/entra/identity/'
+  },
+  {
+    cat: 'security', code: 'AZ-502', tag: 'PaaS',
+    name: 'Microsoft Entra External ID (B2C)',
+    desc: 'Customer identity & access management — your end-users sign in with email, social, or enterprise accounts.',
+    use: 'Customer-facing apps needing sign-up/sign-in, social login (Google/Facebook), brandable login experience.',
+    doc: 'https://learn.microsoft.com/en-us/entra/external-id/'
+  },
+  {
+    cat: 'security', code: 'AZ-503', tag: 'Managed',
+    name: 'Key Vault',
+    desc: 'Centralized, HSM-backed store for secrets, encryption keys, and TLS/SSL certificates with audit logs.',
+    use: 'Keep API keys & connection strings out of code, manage certificate lifecycle, BYOK for encryption at rest.',
+    doc: 'https://learn.microsoft.com/en-us/azure/key-vault/'
+  },
+  {
+    cat: 'security', code: 'AZ-504', tag: 'SaaS',
+    name: 'Microsoft Defender for Cloud',
+    desc: 'Cloud-native posture management (CSPM) and workload protection (CWPP) across Azure, AWS, GCP, on-prem.',
+    use: 'Continuous security posture scoring, threat protection for VMs/SQL/storage/containers, regulatory compliance dashboards.',
+    doc: 'https://learn.microsoft.com/en-us/azure/defender-for-cloud/'
+  },
+  {
+    cat: 'security', code: 'AZ-505', tag: 'SaaS',
+    name: 'Microsoft Sentinel',
+    desc: 'Cloud-native SIEM and SOAR platform — collect, detect, investigate, and respond to threats org-wide.',
+    use: 'Centralize security logs from any source, hunt threats with KQL, automate incident response playbooks.',
+    doc: 'https://learn.microsoft.com/en-us/azure/sentinel/'
+  },
+  {
+    cat: 'security', code: 'AZ-506', tag: 'Managed',
+    name: 'Azure DDoS Protection',
+    desc: 'Always-on monitoring & mitigation of distributed denial-of-service attacks against public Azure endpoints.',
+    use: 'Protect public-facing apps from volumetric attacks, cost protection for autoscaled resources under attack.',
+    doc: 'https://learn.microsoft.com/en-us/azure/ddos-protection/'
+  },
+  {
+    cat: 'security', code: 'AZ-507', tag: 'Managed',
+    name: 'Managed HSM',
+    desc: 'Single-tenant, FIPS 140-2 Level 3 validated hardware security module as a cloud service.',
+    use: 'Compliance regimes requiring dedicated HSM, key sovereignty, regulated industries (finance, government, healthcare).',
+    doc: 'https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/'
+  },
+
+  // ============ INTEGRATION ============
+  {
+    cat: 'integration', code: 'AZ-601', tag: 'PaaS',
+    name: 'Logic Apps',
+    desc: 'Low-code/no-code visual workflow designer with 1000+ connectors to SaaS and on-prem systems.',
+    use: 'Automate business processes (approvals, file movement, alerts), integrate Office 365 / Salesforce / SAP / SQL without writing code.',
+    doc: 'https://learn.microsoft.com/en-us/azure/logic-apps/'
+  },
+  {
+    cat: 'integration', code: 'AZ-602', tag: 'PaaS',
+    name: 'Service Bus',
+    desc: 'Enterprise-grade message broker — FIFO queues, topics/subscriptions, transactions, dead-lettering, sessions.',
+    use: 'Reliable async messaging between microservices, decouple producers and consumers, exactly-once processing patterns.',
+    doc: 'https://learn.microsoft.com/en-us/azure/service-bus-messaging/'
+  },
+  {
+    cat: 'integration', code: 'AZ-603', tag: 'Managed',
+    name: 'Event Grid',
+    desc: 'Fully managed event routing — publish/subscribe with millions of events per second and built-in Azure source integration.',
+    use: 'React to changes (blob created, resource modified) in near real time, fan-out events to many handlers, event-driven architectures.',
+    doc: 'https://learn.microsoft.com/en-us/azure/event-grid/'
+  },
+  {
+    cat: 'integration', code: 'AZ-604', tag: 'Managed',
+    name: 'Event Hubs',
+    desc: 'Big-data streaming ingestion — millions of events per second, Kafka-protocol compatible.',
+    use: 'Telemetry, application logs, clickstream, IoT data ingestion into analytics pipelines — Kafka workloads without running Kafka.',
+    doc: 'https://learn.microsoft.com/en-us/azure/event-hubs/'
+  },
+  {
+    cat: 'integration', code: 'AZ-605', tag: 'PaaS',
+    name: 'API Management',
+    desc: 'Full lifecycle API gateway — publish, secure, throttle, version, monitor, and monetize APIs.',
+    use: 'Single front door for internal/partner/public APIs, rate limiting, OAuth2 enforcement, developer portal.',
+    doc: 'https://learn.microsoft.com/en-us/azure/api-management/'
+  },
+
+  // ============ AI/ML ============
+  {
+    cat: 'ai', code: 'AZ-701', tag: 'PaaS',
+    name: 'Azure OpenAI Service',
+    desc: 'Enterprise-grade access to GPT-4, GPT-4o, o-series and embedding models with private networking and Azure compliance.',
+    use: 'Build copilots & chat assistants, summarization, content generation, RAG over private data with enterprise SLAs.',
+    doc: 'https://learn.microsoft.com/en-us/azure/ai-services/openai/'
+  },
+  {
+    cat: 'ai', code: 'AZ-702', tag: 'PaaS',
+    name: 'Azure AI Foundry',
+    desc: 'Unified platform for building, deploying, and managing AI applications and agents end-to-end.',
+    use: 'Develop generative AI apps, manage prompt flows, fine-tune & evaluate models, deploy agents to production.',
+    doc: 'https://learn.microsoft.com/en-us/azure/ai-foundry/'
+  },
+  {
+    cat: 'ai', code: 'AZ-703', tag: 'PaaS',
+    name: 'Azure Machine Learning',
+    desc: 'End-to-end ML lifecycle platform — data labeling, training, AutoML, MLOps pipelines, model registry & deployment.',
+    use: 'Train custom ML models at scale, govern model lifecycle, deploy & monitor ML in production with proper MLOps.',
+    doc: 'https://learn.microsoft.com/en-us/azure/machine-learning/'
+  },
+  {
+    cat: 'ai', code: 'AZ-704', tag: 'SaaS',
+    name: 'Azure AI Services',
+    desc: 'Suite of prebuilt AI APIs (vision, speech, language, decision) — formerly known as Cognitive Services.',
+    use: 'Add intelligence without training models: OCR, translation, sentiment analysis, content moderation via API.',
+    doc: 'https://learn.microsoft.com/en-us/azure/ai-services/'
+  },
+  {
+    cat: 'ai', code: 'AZ-705', tag: 'PaaS',
+    name: 'Azure AI Search',
+    desc: 'Search-as-a-service (formerly Cognitive Search) with vector, semantic, and hybrid search for RAG patterns.',
+    use: 'Powering enterprise search, RAG grounding for LLMs over private corpora, search inside SaaS products.',
+    doc: 'https://learn.microsoft.com/en-us/azure/search/'
+  },
+  {
+    cat: 'ai', code: 'AZ-706', tag: 'PaaS',
+    name: 'Document Intelligence',
+    desc: 'Extract text, key-value pairs, tables, and structure from forms, invoices, receipts, IDs (formerly Form Recognizer).',
+    use: 'Automate invoice/receipt processing, digitize forms, extract data from scanned legal documents.',
+    doc: 'https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/'
+  },
+  {
+    cat: 'ai', code: 'AZ-707', tag: 'PaaS',
+    name: 'Azure AI Vision',
+    desc: 'Image and video analysis — OCR, object detection, face & spatial analysis, custom image classification.',
+    use: 'Image moderation, identity verification, accessibility (image descriptions), industrial defect detection.',
+    doc: 'https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/'
+  },
+  {
+    cat: 'ai', code: 'AZ-708', tag: 'PaaS',
+    name: 'Azure AI Speech',
+    desc: 'Speech-to-text, text-to-speech, real-time translation, and custom neural voices.',
+    use: 'Voice assistants & call centers, transcription of meetings & calls, accessibility, multilingual subtitles.',
+    doc: 'https://learn.microsoft.com/en-us/azure/ai-services/speech-service/'
+  },
+  {
+    cat: 'ai', code: 'AZ-709', tag: 'PaaS',
+    name: 'Bot Service',
+    desc: 'Managed environment for building, testing, and deploying intelligent bots integrated with Teams, web, SMS.',
+    use: 'Conversational interfaces for IT helpdesk, HR FAQs, customer service bots across multiple channels.',
+    doc: 'https://learn.microsoft.com/en-us/azure/bot-service/'
+  },
+
+  // ============ ANALYTICS ============
+  {
+    cat: 'analytics', code: 'AZ-801', tag: 'PaaS',
+    name: 'Azure Synapse Analytics',
+    desc: 'Unified analytics platform combining data warehousing, big data Spark processing, and pipelines in one workspace.',
+    use: 'Enterprise data warehouse, ad-hoc analytics over PB-scale data, unify SQL and Spark for one analytics estate.',
+    doc: 'https://learn.microsoft.com/en-us/azure/synapse-analytics/'
+  },
+  {
+    cat: 'analytics', code: 'AZ-802', tag: 'PaaS',
+    name: 'Microsoft Fabric',
+    desc: 'All-in-one SaaS analytics platform with OneLake — Data Factory, Synapse, Power BI unified under one license.',
+    use: 'Modern lakehouse strategy, unify data engineering / DS / BI teams, single-storage analytics across the org.',
+    doc: 'https://learn.microsoft.com/en-us/fabric/'
+  },
+  {
+    cat: 'analytics', code: 'AZ-803', tag: 'PaaS',
+    name: 'Azure Databricks',
+    desc: 'Apache Spark-based unified analytics platform optimized for Azure, deep collaboration with notebooks.',
+    use: 'Large-scale data engineering, machine learning, and SQL analytics on lakehouse architecture (Delta Lake).',
+    doc: 'https://learn.microsoft.com/en-us/azure/databricks/'
+  },
+  {
+    cat: 'analytics', code: 'AZ-804', tag: 'PaaS',
+    name: 'Data Factory',
+    desc: 'Cloud-native ETL/ELT data integration service — 90+ connectors, visual pipelines, code-free transformation.',
+    use: 'Orchestrate data movement from SaaS, on-prem databases, and files into your data lake or warehouse.',
+    doc: 'https://learn.microsoft.com/en-us/azure/data-factory/'
+  },
+  {
+    cat: 'analytics', code: 'AZ-805', tag: 'PaaS',
+    name: 'Stream Analytics',
+    desc: 'Real-time event processing engine with SQL-like queries over streaming data from Event Hubs/IoT Hub.',
+    use: 'Real-time dashboards, fraud detection on transactions, IoT telemetry filtering and aggregation.',
+    doc: 'https://learn.microsoft.com/en-us/azure/stream-analytics/'
+  },
+  {
+    cat: 'analytics', code: 'AZ-806', tag: 'PaaS',
+    name: 'Data Explorer (Kusto / ADX)',
+    desc: 'Fast, fully managed log & telemetry analytics service with the powerful KQL query language.',
+    use: 'Time-series analytics, log analytics at huge scale, security log search, IoT/telemetry exploration.',
+    doc: 'https://learn.microsoft.com/en-us/azure/data-explorer/'
+  },
+  {
+    cat: 'analytics', code: 'AZ-807', tag: 'PaaS',
+    name: 'HDInsight',
+    desc: 'Managed open-source big data clusters — Hadoop, Spark, Kafka, HBase, Hive — for those who need OSS specifically.',
+    use: 'Existing Hadoop/Spark workloads moving to cloud where Databricks/Synapse isn\'t the right fit.',
+    doc: 'https://learn.microsoft.com/en-us/azure/hdinsight/'
+  },
+
+  // ============ DEVOPS ============
+  {
+    cat: 'devops', code: 'AZ-901', tag: 'SaaS',
+    name: 'Azure DevOps Services',
+    desc: 'End-to-end DevOps suite: Repos (Git), Pipelines (CI/CD), Boards (Agile), Artifacts (packages), Test Plans.',
+    use: 'One vendor for the entire software delivery lifecycle, especially for teams already on Microsoft stack.',
+    doc: 'https://learn.microsoft.com/en-us/azure/devops/'
+  },
+  {
+    cat: 'devops', code: 'AZ-902', tag: 'SaaS',
+    name: 'GitHub Enterprise (on Azure)',
+    desc: 'GitHub\'s enterprise plan including Actions, Advanced Security, and Copilot — deeply integrated with Azure.',
+    use: 'Source control, CI/CD via Actions, code scanning & secret detection, AI pair programming with Copilot.',
+    doc: 'https://learn.microsoft.com/en-us/azure/developer/github/'
+  },
+  {
+    cat: 'devops', code: 'AZ-903', tag: 'Managed',
+    name: 'Azure Container Registry',
+    desc: 'Private Docker registry for storing and managing container images with geo-replication and content trust.',
+    use: 'Store container images privately, automated builds on commit, image scanning for vulnerabilities.',
+    doc: 'https://learn.microsoft.com/en-us/azure/container-registry/'
+  },
+  {
+    cat: 'devops', code: 'AZ-904', tag: 'Managed',
+    name: 'Deployment Environments',
+    desc: 'Self-service developer environment provisioning using infrastructure templates that admins curate.',
+    use: 'Give devs on-demand environments without giving them subscription owner rights, standardize stacks.',
+    doc: 'https://learn.microsoft.com/en-us/azure/deployment-environments/'
+  },
+
+  // ============ MONITORING ============
+  {
+    cat: 'monitoring', code: 'AZ-1001', tag: 'Managed',
+    name: 'Azure Monitor',
+    desc: 'Unified observability platform collecting metrics, logs, and traces from all Azure and hybrid resources.',
+    use: 'Central pane of glass for monitoring, alerting on resource health, capacity planning.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-monitor/'
+  },
+  {
+    cat: 'monitoring', code: 'AZ-1002', tag: 'Managed',
+    name: 'Log Analytics',
+    desc: 'The workspace inside Azure Monitor for storing and querying log data with the KQL language.',
+    use: 'Run powerful queries across all logs, build custom dashboards, retain logs for compliance.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview'
+  },
+  {
+    cat: 'monitoring', code: 'AZ-1003', tag: 'Managed',
+    name: 'Application Insights',
+    desc: 'APM (Application Performance Monitoring) for web apps — request tracing, dependency map, exceptions, live metrics.',
+    use: 'Diagnose slow requests, find failing dependencies, monitor user behavior, distributed tracing in microservices.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview'
+  },
+  {
+    cat: 'monitoring', code: 'AZ-1004', tag: 'SaaS',
+    name: 'Azure Advisor',
+    desc: 'Free service that analyzes your Azure usage and recommends improvements in cost, security, performance, reliability.',
+    use: 'Quick wins for cost savings, identifying right-sizing opportunities, ongoing best-practice nudges.',
+    doc: 'https://learn.microsoft.com/en-us/azure/advisor/'
+  },
+  {
+    cat: 'monitoring', code: 'AZ-1005', tag: 'SaaS',
+    name: 'Cost Management + Billing',
+    desc: 'Visualize, track, and optimize cloud spend across Azure (and AWS) with budgets, alerts, and chargeback.',
+    use: 'FinOps practice, departmental chargeback, budget enforcement, anomaly detection on spend.',
+    doc: 'https://learn.microsoft.com/en-us/azure/cost-management-billing/'
+  },
+  {
+    cat: 'monitoring', code: 'AZ-1006', tag: 'PaaS',
+    name: 'Azure Automation',
+    desc: 'Cloud-based PowerShell/Python runbook execution, configuration management, and update management.',
+    use: 'Schedule routine maintenance scripts, auto-shutdown of dev VMs, patch management, hybrid runbook workers.',
+    doc: 'https://learn.microsoft.com/en-us/azure/automation/'
+  },
+  {
+    cat: 'monitoring', code: 'AZ-1007', tag: 'Managed',
+    name: 'Resource Manager (ARM)',
+    desc: 'The deployment & management layer of Azure — defines, provisions, and governs resources via JSON/Bicep.',
+    use: 'Infrastructure as Code in Azure-native syntax, RBAC scoping, policy enforcement, tagging strategy.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/overview'
+  },
+  {
+    cat: 'monitoring', code: 'AZ-1008', tag: 'Managed',
+    name: 'Azure Policy',
+    desc: 'Define, assign, and enforce governance rules across subscriptions — block non-compliant deployments.',
+    use: 'Enforce allowed regions, mandate tagging, prevent public IPs on VMs, regulatory compliance baselines.',
+    doc: 'https://learn.microsoft.com/en-us/azure/governance/policy/'
+  },
+
+  // ============ IOT ============
+  {
+    cat: 'iot', code: 'AZ-1101', tag: 'Managed',
+    name: 'Azure IoT Hub',
+    desc: 'Bi-directional, secure messaging hub for millions of IoT devices — device-to-cloud and cloud-to-device.',
+    use: 'Telemetry ingestion from connected devices, remote firmware updates, device twins for state sync.',
+    doc: 'https://learn.microsoft.com/en-us/azure/iot-hub/'
+  },
+  {
+    cat: 'iot', code: 'AZ-1102', tag: 'SaaS',
+    name: 'IoT Central',
+    desc: 'Fully managed SaaS IoT application platform — design IoT solutions without managing infrastructure.',
+    use: 'Get a working IoT solution fast: dashboards, rules, device management, with minimal engineering work.',
+    doc: 'https://learn.microsoft.com/en-us/azure/iot-central/'
+  },
+  {
+    cat: 'iot', code: 'AZ-1103', tag: 'PaaS',
+    name: 'Azure Digital Twins',
+    desc: 'Build live digital models (graph) of physical environments — buildings, factories, supply chains.',
+    use: 'Smart buildings, factory floor visualization, predictive maintenance over modeled real-world systems.',
+    doc: 'https://learn.microsoft.com/en-us/azure/digital-twins/'
+  },
+  {
+    cat: 'iot', code: 'AZ-1104', tag: 'Managed',
+    name: 'Azure Sphere',
+    desc: 'Secured, high-level application platform for embedded MCU devices — hardware, OS, and cloud security combined.',
+    use: 'Connect existing equipment to the internet with strong device-to-cloud security, IoT for industrial OEMs.',
+    doc: 'https://learn.microsoft.com/en-us/azure-sphere/'
+  },
+
+  // ============ MIGRATION ============
+  {
+    cat: 'migration', code: 'AZ-1201', tag: 'Managed',
+    name: 'Azure Arc',
+    desc: 'Project Azure governance, security, and PaaS services onto resources running anywhere — other clouds, on-prem, edge.',
+    use: 'Manage non-Azure servers/K8s clusters/SQL with Azure tooling, hybrid cloud at scale, edge data services.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-arc/'
+  },
+  {
+    cat: 'migration', code: 'AZ-1202', tag: 'SaaS',
+    name: 'Azure Migrate',
+    desc: 'Central hub for discovery, assessment, and migration of servers, databases, web apps, and VDI to Azure.',
+    use: 'Plan and execute large datacenter migrations, right-size before move, track migration waves.',
+    doc: 'https://learn.microsoft.com/en-us/azure/migrate/'
+  },
+  {
+    cat: 'migration', code: 'AZ-1203', tag: 'Managed',
+    name: 'Azure Site Recovery',
+    desc: 'Disaster recovery as a service — replicates VMs and physical servers to Azure or a secondary region.',
+    use: 'Cross-region DR for Azure VMs, DR for on-prem workloads, business continuity & compliance for RTO/RPO.',
+    doc: 'https://learn.microsoft.com/en-us/azure/site-recovery/'
+  },
+  {
+    cat: 'migration', code: 'AZ-1204', tag: 'Managed',
+    name: 'Azure Stack HCI / Hub',
+    desc: 'Hyperconverged on-prem infrastructure running Azure services in your own datacenter for data-sovereign workloads.',
+    use: 'Run Azure services on-prem for latency, sovereignty, or disconnected scenarios (defense, manufacturing).',
+    doc: 'https://learn.microsoft.com/en-us/azure-stack/'
+  },
+
+  // ============ WEB & MOBILE ============
+  {
+    cat: 'web', code: 'AZ-1301', tag: 'PaaS',
+    name: 'Static Web Apps',
+    desc: 'Hosting for modern JAMstack sites with built-in CI/CD from GitHub/Azure DevOps and integrated Functions APIs.',
+    use: 'Host Next.js / React / Vue / Angular sites with serverless APIs, free dev tier, edge-distributed globally.',
+    doc: 'https://learn.microsoft.com/en-us/azure/static-web-apps/'
+  },
+  {
+    cat: 'web', code: 'AZ-1302', tag: 'Managed',
+    name: 'SignalR Service',
+    desc: 'Fully managed real-time messaging service based on ASP.NET SignalR — pushes to clients via WebSockets at scale.',
+    use: 'Live dashboards, chat apps, collaborative editing, real-time gaming, monitoring views with instant updates.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-signalr/'
+  },
+  {
+    cat: 'web', code: 'AZ-1303', tag: 'PaaS',
+    name: 'Communication Services',
+    desc: 'Multi-channel communication APIs — voice, video, SMS, email, chat — same backbone as Microsoft Teams.',
+    use: 'Embed Teams-style video/voice into your apps, transactional SMS & email, customer-engagement scenarios.',
+    doc: 'https://learn.microsoft.com/en-us/azure/communication-services/'
+  },
+  {
+    cat: 'web', code: 'AZ-1304', tag: 'Managed',
+    name: 'Notification Hubs',
+    desc: 'Cross-platform push notification engine — broadcast to iOS, Android, Windows from a single API.',
+    use: 'Push notifications at scale for mobile apps without managing APNS/FCM credentials separately.',
+    doc: 'https://learn.microsoft.com/en-us/azure/notification-hubs/'
+  },
+  {
+    cat: 'web', code: 'AZ-1305', tag: 'PaaS',
+    name: 'Web PubSub',
+    desc: 'Managed WebSocket service for real-time pub/sub — protocol-agnostic alternative to SignalR.',
+    use: 'IoT dashboards, real-time collaboration tools, live broadcasting, any non-.NET realtime backend.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-web-pubsub/'
+  },
+
+  // ============ ADDITIONAL COMPUTE ============
+  {
+    cat: 'compute', code: 'AZ-110', tag: 'IaaS',
+    name: 'Azure Dedicated Host',
+    desc: 'Physical servers dedicated to a single customer — no other tenants share the hardware.',
+    use: 'Regulatory/licensing requirements demanding single-tenant hardware, BYOL Windows Server scenarios.',
+    doc: 'https://learn.microsoft.com/en-us/azure/virtual-machines/dedicated-hosts'
+  },
+  {
+    cat: 'compute', code: 'AZ-111', tag: 'IaaS',
+    name: 'Azure VMware Solution',
+    desc: 'Run native VMware vSphere/vSAN/NSX-T on Azure bare metal — fully managed by Microsoft.',
+    use: 'Lift entire VMware estates to Azure without re-architecting, hybrid VMware cloud, disaster recovery for vSphere.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-vmware/'
+  },
+  {
+    cat: 'compute', code: 'AZ-112', tag: 'Managed',
+    name: 'Azure CycleCloud',
+    desc: 'Orchestration tool for creating, managing, and optimizing HPC and big compute clusters in Azure.',
+    use: 'Run Slurm/PBS/LSF/Grid Engine HPC schedulers in the cloud, burst on-prem HPC into Azure.',
+    doc: 'https://learn.microsoft.com/en-us/azure/cyclecloud/'
+  },
+  {
+    cat: 'compute', code: 'AZ-113', tag: 'SaaS',
+    name: 'Cloud Shell',
+    desc: 'Browser-based shell (Bash or PowerShell) preloaded with Azure CLI, az, kubectl, terraform.',
+    use: 'Quick admin tasks from any browser without installing local tooling, scripted operations on the go.',
+    doc: 'https://learn.microsoft.com/en-us/azure/cloud-shell/'
+  },
+
+  // ============ ADDITIONAL STORAGE ============
+  {
+    cat: 'storage', code: 'AZ-208', tag: 'Managed',
+    name: 'Azure NetApp Files',
+    desc: 'Enterprise-grade NAS file shares (NFS/SMB) powered by NetApp ONTAP — sub-ms latency.',
+    use: 'High-performance enterprise file workloads, SAP HANA, EDA, scientific computing, lift-and-shift NAS.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-netapp-files/'
+  },
+  {
+    cat: 'storage', code: 'AZ-209', tag: 'Managed',
+    name: 'Azure Data Box',
+    desc: 'Physical appliances (5TB → 1PB) shipped to your premises for offline data transfer to/from Azure.',
+    use: 'Initial bulk data migration when network is too slow, one-off data dumps, disconnected sites.',
+    doc: 'https://learn.microsoft.com/en-us/azure/databox/'
+  },
+  {
+    cat: 'storage', code: 'AZ-210', tag: 'Managed',
+    name: 'Azure HPC Cache',
+    desc: 'File caching service that accelerates access to data stored in on-prem or cloud NFS.',
+    use: 'HPC workloads with massive read demands against slow origins, visual effects, life sciences.',
+    doc: 'https://learn.microsoft.com/en-us/azure/hpc-cache/'
+  },
+  {
+    cat: 'storage', code: 'AZ-211', tag: 'Managed',
+    name: 'Azure Elastic SAN',
+    desc: 'Cloud-native SAN providing massive scale block storage with shared volumes across resources.',
+    use: 'Consolidate storage for VM clusters, AKS persistent volumes, replace traditional SAN appliances.',
+    doc: 'https://learn.microsoft.com/en-us/azure/storage/elastic-san/'
+  },
+
+  // ============ ADDITIONAL DATABASE ============
+  {
+    cat: 'database', code: 'AZ-309', tag: 'PaaS',
+    name: 'Managed Instance for Apache Cassandra',
+    desc: 'Fully managed open-source Apache Cassandra clusters with automated patching and elastic scale.',
+    use: 'Existing Cassandra workloads needing a managed home, hybrid Cassandra clusters across cloud and on-prem.',
+    doc: 'https://learn.microsoft.com/en-us/azure/managed-instance-apache-cassandra/'
+  },
+  {
+    cat: 'database', code: 'AZ-310', tag: 'Managed',
+    name: 'Azure SQL Edge',
+    desc: 'Small-footprint SQL engine optimized for IoT and edge devices — runs on ARM and limited hardware.',
+    use: 'Edge analytics on IoT gateways, time-series storage at the edge, disconnected SQL at the perimeter.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-sql-edge/'
+  },
+  {
+    cat: 'database', code: 'AZ-311', tag: 'PaaS',
+    name: 'Azure Confidential Ledger',
+    desc: 'Tamper-proof, append-only ledger backed by hardware-based TEEs — blockchain-grade integrity without the chain.',
+    use: 'Audit logs that must be provably unaltered, compliance trails, supply chain provenance records.',
+    doc: 'https://learn.microsoft.com/en-us/azure/confidential-ledger/'
+  },
+
+  // ============ ADDITIONAL NETWORKING ============
+  {
+    cat: 'networking', code: 'AZ-412', tag: 'Managed',
+    name: 'Azure Private Link',
+    desc: 'Access Azure PaaS services (Storage, SQL, etc.) over a private endpoint in your VNet — no public internet.',
+    use: 'Eliminate exposure of PaaS to public internet, regulatory requirements forbidding public endpoints.',
+    doc: 'https://learn.microsoft.com/en-us/azure/private-link/'
+  },
+  {
+    cat: 'networking', code: 'AZ-413', tag: 'Managed',
+    name: 'Virtual WAN',
+    desc: 'Networking-as-a-service hub-and-spoke architecture connecting branches, VNets, and remote users globally.',
+    use: 'Large enterprise SD-WAN replacement, connect hundreds of branch offices, simplified global routing.',
+    doc: 'https://learn.microsoft.com/en-us/azure/virtual-wan/'
+  },
+  {
+    cat: 'networking', code: 'AZ-414', tag: 'Managed',
+    name: 'NAT Gateway',
+    desc: 'Highly available outbound-only Network Address Translation for VNet workloads.',
+    use: 'Predictable outbound IPs from workloads, avoid SNAT port exhaustion on Load Balancer.',
+    doc: 'https://learn.microsoft.com/en-us/azure/virtual-network/nat-gateway/'
+  },
+  {
+    cat: 'networking', code: 'AZ-415', tag: 'Managed',
+    name: 'Network Watcher',
+    desc: 'Toolset for monitoring, diagnosing, and gaining insights into Azure network — packet capture, NSG flow logs, connection troubleshoot.',
+    use: 'Debug "why can\'t A reach B" problems, audit network flows, capture packets for forensic analysis.',
+    doc: 'https://learn.microsoft.com/en-us/azure/network-watcher/'
+  },
+  {
+    cat: 'networking', code: 'AZ-416', tag: 'Managed',
+    name: 'Web Application Firewall',
+    desc: 'Managed WAF available standalone or via App Gateway/Front Door — protects against OWASP Top 10.',
+    use: 'Protect public-facing web apps from SQL injection, XSS, CSRF — without rolling your own WAF.',
+    doc: 'https://learn.microsoft.com/en-us/azure/web-application-firewall/'
+  },
+  {
+    cat: 'networking', code: 'AZ-417', tag: 'Managed',
+    name: 'Route Server',
+    desc: 'Dynamic routing (BGP) between Network Virtual Appliances (NVAs) and Azure VNet.',
+    use: 'Integrating third-party SD-WAN/firewall appliances with Azure routing, complex hub topologies.',
+    doc: 'https://learn.microsoft.com/en-us/azure/route-server/'
+  },
+  {
+    cat: 'networking', code: 'AZ-418', tag: 'Managed',
+    name: 'Azure Orbital Ground Station',
+    desc: 'Satellite ground stations as a service — schedule contacts with your satellites, downlink directly to Azure.',
+    use: 'EO satellite data downlink without owning ground infrastructure, space telemetry into the cloud.',
+    doc: 'https://learn.microsoft.com/en-us/azure/orbital/'
+  },
+
+  // ============ ADDITIONAL SECURITY ============
+  {
+    cat: 'security', code: 'AZ-508', tag: 'SaaS',
+    name: 'Microsoft Purview',
+    desc: 'Unified data governance — discovery, classification, lineage, sensitive-data labeling across multi-cloud estates.',
+    use: 'Data catalog for the org, compliance with GDPR/HIPAA, knowing where PII lives across hundreds of sources.',
+    doc: 'https://learn.microsoft.com/en-us/purview/'
+  },
+  {
+    cat: 'security', code: 'AZ-509', tag: 'PaaS',
+    name: 'App Configuration',
+    desc: 'Centralized configuration & feature-flag service for distributed applications.',
+    use: 'Single source of truth for app settings across environments, runtime feature flags, dynamic config without redeploys.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-app-configuration/'
+  },
+  {
+    cat: 'security', code: 'AZ-510', tag: 'IaaS',
+    name: 'Azure Confidential Computing',
+    desc: 'VMs and containers with hardware-based Trusted Execution Environments (Intel SGX, AMD SEV-SNP) — encrypted in use.',
+    use: 'Multi-party computation, sensitive data processing with provable isolation, regulated workloads.',
+    doc: 'https://learn.microsoft.com/en-us/azure/confidential-computing/'
+  },
+  {
+    cat: 'security', code: 'AZ-511', tag: 'Managed',
+    name: 'Privileged Identity Management',
+    desc: 'Just-in-time elevation for Entra ID roles with approval workflows, MFA enforcement, and access reviews.',
+    use: 'Eliminate standing admin privileges, audit who used what role when, satisfy least-privilege mandates.',
+    doc: 'https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/'
+  },
+  {
+    cat: 'security', code: 'AZ-512', tag: 'Managed',
+    name: 'Azure Attestation',
+    desc: 'Verifies that a Trusted Execution Environment really is what it claims to be — remote attestation as a service.',
+    use: 'Workloads requiring proof-of-isolation, confidential computing pipelines, supply-chain verification.',
+    doc: 'https://learn.microsoft.com/en-us/azure/attestation/'
+  },
+
+  // ============ ADDITIONAL INTEGRATION ============
+  {
+    cat: 'integration', code: 'AZ-606', tag: 'PaaS',
+    name: 'Azure Relay',
+    desc: 'Securely exposes on-prem services to the cloud without opening firewall ports or VPN.',
+    use: 'Hybrid scenarios where on-prem APIs must be callable from cloud apps without poking holes in the firewall.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-relay/'
+  },
+  {
+    cat: 'integration', code: 'AZ-607', tag: 'SaaS',
+    name: 'Power Automate',
+    desc: 'Microsoft 365 / Power Platform workflow automation — citizen-developer-friendly with 700+ connectors.',
+    use: 'End-user automation across Office 365, approvals, RPA for legacy app UIs, Teams-integrated flows.',
+    doc: 'https://learn.microsoft.com/en-us/power-automate/'
+  },
+  {
+    cat: 'integration', code: 'AZ-608', tag: 'SaaS',
+    name: 'Power Apps',
+    desc: 'Low-code platform for building custom business apps on top of Dataverse and Microsoft 365.',
+    use: 'Internal line-of-business apps (timesheets, inspections, asset tracking) built by citizen devs.',
+    doc: 'https://learn.microsoft.com/en-us/power-apps/'
+  },
+
+  // ============ ADDITIONAL AI ============
+  {
+    cat: 'ai', code: 'AZ-710', tag: 'PaaS',
+    name: 'Azure AI Content Safety',
+    desc: 'Detect harmful text and image content (hate, sexual, violence, self-harm) via API with severity scoring.',
+    use: 'Moderate user-generated content in apps, harden LLM outputs, marketplace listing safety checks.',
+    doc: 'https://learn.microsoft.com/en-us/azure/ai-services/content-safety/'
+  },
+  {
+    cat: 'ai', code: 'AZ-711', tag: 'PaaS',
+    name: 'Azure AI Translator',
+    desc: 'Real-time text translation across 130+ languages with custom domain training.',
+    use: 'Multilingual websites, document translation pipelines, real-time chat translation, localization.',
+    doc: 'https://learn.microsoft.com/en-us/azure/ai-services/translator/'
+  },
+  {
+    cat: 'ai', code: 'AZ-712', tag: 'PaaS',
+    name: 'Azure AI Language',
+    desc: 'NLP suite: NER, sentiment, key-phrase extraction, summarization, classification, conversational language understanding.',
+    use: 'Build chatbots\' intent recognition, analyze support tickets at scale, extract structured facts from text.',
+    doc: 'https://learn.microsoft.com/en-us/azure/ai-services/language-service/'
+  },
+  {
+    cat: 'ai', code: 'AZ-713', tag: 'PaaS',
+    name: 'Custom Vision',
+    desc: 'Train your own image classification and object-detection models with just a few dozen labeled images.',
+    use: 'Domain-specific image AI (defect detection, plant species, document types) without a data-science team.',
+    doc: 'https://learn.microsoft.com/en-us/azure/ai-services/custom-vision-service/'
+  },
+  {
+    cat: 'ai', code: 'AZ-714', tag: 'PaaS',
+    name: 'Azure AI Video Indexer',
+    desc: 'Extract insights (transcripts, faces, sentiment, scenes, brands) from video at scale.',
+    use: 'Media archives needing search, compliance monitoring of recordings, accessibility/captions automation.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-video-indexer/'
+  },
+  {
+    cat: 'ai', code: 'AZ-715', tag: 'PaaS',
+    name: 'Anomaly Detector',
+    desc: 'Detect anomalies in time-series data with a single API call — works with seasonal and trending data.',
+    use: 'Monitor metrics for unexpected behavior (revenue dips, sensor drift), fraud detection on transaction streams.',
+    doc: 'https://learn.microsoft.com/en-us/azure/ai-services/anomaly-detector/'
+  },
+  {
+    cat: 'ai', code: 'AZ-716', tag: 'SaaS',
+    name: 'Immersive Reader',
+    desc: 'Embeddable reading-comprehension tool with line focus, syllable splitting, picture dictionary, read-aloud.',
+    use: 'Accessibility in educational apps, helping users with dyslexia or learning differences, content for kids.',
+    doc: 'https://learn.microsoft.com/en-us/azure/ai-services/immersive-reader/'
+  },
+  {
+    cat: 'ai', code: 'AZ-717', tag: 'SaaS',
+    name: 'Azure Health Bot',
+    desc: 'Conversational AI tailored to healthcare scenarios — symptom checker, medical knowledge graph, HIPAA-eligible.',
+    use: 'Patient triage front doors for hospitals, payer member-services bots, COVID-style screening assistants.',
+    doc: 'https://learn.microsoft.com/en-us/azure/health-bot/'
+  },
+
+  // ============ ADDITIONAL ANALYTICS ============
+  {
+    cat: 'analytics', code: 'AZ-808', tag: 'SaaS',
+    name: 'Microsoft Purview Data Map',
+    desc: 'Automated metadata discovery and lineage tracking across cloud and on-prem data sources.',
+    use: 'Build the data catalog underpinning self-service analytics, track lineage for regulatory compliance.',
+    doc: 'https://learn.microsoft.com/en-us/purview/data-map-overview'
+  },
+  {
+    cat: 'analytics', code: 'AZ-809', tag: 'PaaS',
+    name: 'Azure Analysis Services',
+    desc: 'Enterprise-grade tabular semantic models — SSAS in the cloud, fast slice-and-dice for BI consumers.',
+    use: 'Power BI/Excel pivot tables over huge models, central semantic layer for the org\'s BI.',
+    doc: 'https://learn.microsoft.com/en-us/azure/analysis-services/'
+  },
+  {
+    cat: 'analytics', code: 'AZ-810', tag: 'SaaS',
+    name: 'Power BI Premium',
+    desc: 'Enterprise BI platform with dedicated capacity, paginated reports, AI features, and large dataset support.',
+    use: 'Org-wide BI distribution without per-user costs, enterprise-grade dashboards, embedded analytics.',
+    doc: 'https://learn.microsoft.com/en-us/power-bi/enterprise/service-premium-what-is'
+  },
+
+  // ============ ADDITIONAL DEVOPS ============
+  {
+    cat: 'devops', code: 'AZ-905', tag: 'PaaS',
+    name: 'Azure Load Testing',
+    desc: 'Managed load-testing service powered by Apache JMeter — generate massive synthetic load against any endpoint.',
+    use: 'Validate scaling assumptions before launch, regression performance gates in CI/CD, capacity planning.',
+    doc: 'https://learn.microsoft.com/en-us/azure/load-testing/'
+  },
+  {
+    cat: 'devops', code: 'AZ-906', tag: 'PaaS',
+    name: 'Azure Chaos Studio',
+    desc: 'Chaos engineering as a service — inject faults (VM shutdown, network latency, K8s pod kill) systematically.',
+    use: 'Verify resilience claims with controlled failure experiments, game days, production-readiness reviews.',
+    doc: 'https://learn.microsoft.com/en-us/azure/chaos-studio/'
+  },
+  {
+    cat: 'devops', code: 'AZ-907', tag: 'SaaS',
+    name: 'Microsoft Dev Box',
+    desc: 'Pre-configured cloud-hosted dev workstations — devs get a fully set-up machine in minutes via browser.',
+    use: 'New-developer onboarding from days to minutes, secure remote dev, consistent dev environments at scale.',
+    doc: 'https://learn.microsoft.com/en-us/azure/dev-box/'
+  },
+  {
+    cat: 'devops', code: 'AZ-908', tag: 'PaaS',
+    name: 'Microsoft Playwright Testing',
+    desc: 'Managed cloud service to run Playwright browser tests in parallel across thousands of machines.',
+    use: 'Scale E2E browser tests without managing test infrastructure, dramatically faster test pipelines.',
+    doc: 'https://learn.microsoft.com/en-us/azure/playwright-testing/'
+  },
+
+  // ============ ADDITIONAL MONITORING ============
+  {
+    cat: 'monitoring', code: 'AZ-1009', tag: 'SaaS',
+    name: 'Azure Service Health',
+    desc: 'Personalized view of Azure service issues, planned maintenance, and health advisories affecting you.',
+    use: 'Alerts when your specific resources/regions have an Azure issue, audit of past incidents for postmortems.',
+    doc: 'https://learn.microsoft.com/en-us/azure/service-health/'
+  },
+  {
+    cat: 'monitoring', code: 'AZ-1010', tag: 'Managed',
+    name: 'Azure Managed Grafana',
+    desc: 'Fully managed Grafana service deeply integrated with Azure Monitor data sources and Entra ID auth.',
+    use: 'Standard Grafana dashboards on top of Azure metrics, multi-source observability dashboards.',
+    doc: 'https://learn.microsoft.com/en-us/azure/managed-grafana/'
+  },
+  {
+    cat: 'monitoring', code: 'AZ-1011', tag: 'Managed',
+    name: 'Azure Monitor managed Prometheus',
+    desc: 'Managed Prometheus-compatible metrics service — scale to millions of series without operating Prometheus.',
+    use: 'AKS and container metrics, Prometheus-based observability without running the infrastructure.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/prometheus-metrics-overview'
+  },
+  {
+    cat: 'monitoring', code: 'AZ-1012', tag: 'SaaS',
+    name: 'Azure Update Manager',
+    desc: 'Centralized patch management across Azure, Arc-enabled, and on-prem servers — Windows and Linux.',
+    use: 'Replace WSUS / SCCM patching for hybrid estates, compliance reporting on patch state.',
+    doc: 'https://learn.microsoft.com/en-us/azure/update-manager/'
+  },
+  {
+    cat: 'monitoring', code: 'AZ-1013', tag: 'Managed',
+    name: 'Azure Resource Graph',
+    desc: 'KQL-based queries across all your Azure resources at scale — instant inventory and configuration audit.',
+    use: 'Answer "how many public IPs do we have", security posture audits, cost-optimization discovery queries.',
+    doc: 'https://learn.microsoft.com/en-us/azure/governance/resource-graph/'
+  },
+  {
+    cat: 'monitoring', code: 'AZ-1014', tag: 'Managed',
+    name: 'Azure Lighthouse',
+    desc: 'Cross-tenant management — MSPs and central IT teams manage many customer/business-unit tenants from one console.',
+    use: 'Managed Service Providers running ops for many clients, central IT supporting multiple subsidiary tenants.',
+    doc: 'https://learn.microsoft.com/en-us/azure/lighthouse/'
+  },
+
+  // ============ ADDITIONAL IOT ============
+  {
+    cat: 'iot', code: 'AZ-1105', tag: 'Managed',
+    name: 'Azure IoT Edge',
+    desc: 'Run cloud workloads (containers, ML models, Stream Analytics) on IoT/edge devices with central management.',
+    use: 'Process telemetry at the source for latency/bandwidth, run AI inference on-device, intermittent connectivity scenarios.',
+    doc: 'https://learn.microsoft.com/en-us/azure/iot-edge/'
+  },
+  {
+    cat: 'iot', code: 'AZ-1106', tag: 'SaaS',
+    name: 'Microsoft Defender for IoT',
+    desc: 'Threat detection for IoT/OT environments — agentless monitoring of industrial control systems.',
+    use: 'Secure manufacturing floors, energy grids, building management systems against OT-targeted attacks.',
+    doc: 'https://learn.microsoft.com/en-us/azure/defender-for-iot/'
+  },
+  {
+    cat: 'iot', code: 'AZ-1107', tag: 'PaaS',
+    name: 'Azure Maps',
+    desc: 'Geospatial APIs and SDKs — maps, routing, geocoding, traffic, weather, mobility, indoor mapping.',
+    use: 'Embed maps in apps, fleet route optimization, geofencing for logistics, location-aware IoT scenarios.',
+    doc: 'https://learn.microsoft.com/en-us/azure/azure-maps/'
+  },
+
+  // ============ ADDITIONAL MIGRATION ============
+  {
+    cat: 'migration', code: 'AZ-1205', tag: 'Managed',
+    name: 'Azure Stack Edge',
+    desc: 'AI-enabled edge appliance with FPGA/GPU — process and pre-filter data at the edge before sending to cloud.',
+    use: 'Edge inference at retail/factory sites, data ingest with pre-processing, disconnected/intermittent links.',
+    doc: 'https://learn.microsoft.com/en-us/azure/databox-online/'
+  },
+
+  // ============ MIXED REALITY (NEW CATEGORY) ============
+  {
+    cat: 'mixedreality', code: 'AZ-1401', tag: 'PaaS',
+    name: 'Azure Remote Rendering',
+    desc: 'Render high-quality, complex 3D models in the cloud and stream them to HoloLens/iOS/Windows in real time.',
+    use: 'Visualize CAD/BIM/medical-imaging models too detailed for on-device GPUs, industrial design reviews in AR.',
+    doc: 'https://learn.microsoft.com/en-us/azure/remote-rendering/'
+  },
+  {
+    cat: 'mixedreality', code: 'AZ-1402', tag: 'PaaS',
+    name: 'Azure Spatial Anchors',
+    desc: 'Persistent, cross-platform spatial anchors — pin holograms to real-world locations across sessions and devices.',
+    use: 'Persistent AR experiences for navigation, multi-user shared AR scenes, IoT object annotations in space.',
+    doc: 'https://learn.microsoft.com/en-us/azure/spatial-anchors/'
+  },
+  {
+    cat: 'mixedreality', code: 'AZ-1403', tag: 'PaaS',
+    name: 'Azure Object Anchors',
+    desc: 'Detect and align with real-world physical objects (machinery, equipment) using their 3D models.',
+    use: 'Field-service AR overlays on industrial equipment, guided assembly/maintenance instructions in AR.',
+    doc: 'https://learn.microsoft.com/en-us/azure/object-anchors/'
+  },
+
+  // ============ GAMING (NEW CATEGORY) ============
+  {
+    cat: 'gaming', code: 'AZ-1501', tag: 'SaaS',
+    name: 'Azure PlayFab',
+    desc: 'Complete backend platform for live games — accounts, matchmaking, leaderboards, in-app economy, analytics.',
+    use: 'Indie & AAA live-game backends without building from scratch, cross-platform player identity, live operations.',
+    doc: 'https://learn.microsoft.com/en-us/gaming/playfab/'
+  },
+
+  // ============ INDUSTRY & SPECIALIZED (NEW CATEGORY) ============
+  {
+    cat: 'specialized', code: 'AZ-1601', tag: 'PaaS',
+    name: 'Azure Quantum',
+    desc: 'Cloud access to quantum hardware (IonQ, Quantinuum, Rigetti, etc.) and simulators via a unified API.',
+    use: 'Quantum algorithm research, chemistry simulation, optimization problems, exploring quantum advantage.',
+    doc: 'https://learn.microsoft.com/en-us/azure/quantum/'
+  },
+  {
+    cat: 'specialized', code: 'AZ-1602', tag: 'PaaS',
+    name: 'Azure Health Data Services',
+    desc: 'Healthcare-specific platform with FHIR, DICOM, and MedTech services — HIPAA-eligible and interoperable.',
+    use: 'Electronic health record platforms, medical imaging archives, healthcare data integration, FHIR APIs.',
+    doc: 'https://learn.microsoft.com/en-us/azure/healthcare-apis/'
+  },
+  {
+    cat: 'specialized', code: 'AZ-1603', tag: 'SaaS',
+    name: 'Microsoft Cloud for Sustainability',
+    desc: 'Track, report, and reduce environmental footprint across the org — carbon, water, waste accounting.',
+    use: 'ESG reporting, regulatory carbon disclosures, sustainability dashboards for leadership.',
+    doc: 'https://learn.microsoft.com/en-us/industry/sustainability/'
+  },
+  {
+    cat: 'specialized', code: 'AZ-1604', tag: 'PaaS',
+    name: 'Azure Operator Nexus',
+    desc: 'Carrier-grade hybrid cloud platform purpose-built for telecom operators running 5G core and RAN workloads.',
+    use: 'Telco network functions (5G core, RAN, IMS), service provider edge cloud, NFV/CNF deployments.',
+    doc: 'https://learn.microsoft.com/en-us/azure/operator-nexus/'
+  },
+  {
+    cat: 'specialized', code: 'AZ-1605', tag: 'PaaS',
+    name: 'Azure Modeling and Simulation Workbench',
+    desc: 'Secure cloud environment for running EDA, CFD, and other simulation workloads with IP protection.',
+    use: 'Semiconductor design (EDA tools), aerospace simulation, regulated R&D requiring data sovereignty.',
+    doc: 'https://learn.microsoft.com/en-us/azure/modeling-simulation-workbench/'
+  },
+  {
+    cat: 'specialized', code: 'AZ-1606', tag: 'SaaS',
+    name: 'Microsoft Cloud for Financial Services',
+    desc: 'Industry cloud bundling Azure, Dynamics, M365 with prebuilt accelerators for banking/insurance scenarios.',
+    use: 'Retail-banking customer onboarding, unified customer profiles for FSI, regulatory-ready data templates.',
+    doc: 'https://learn.microsoft.com/en-us/industry/financial-services/'
+  },
+  {
+    cat: 'specialized', code: 'AZ-1607', tag: 'SaaS',
+    name: 'Microsoft Cloud for Retail',
+    desc: 'Retail industry cloud — unified commerce, real-time personalization, store-of-the-future scenarios.',
+    use: 'Modern retail data platforms, omnichannel customer view, intelligent store operations.',
+    doc: 'https://learn.microsoft.com/en-us/industry/retail/'
+  },
+  {
+    cat: 'specialized', code: 'AZ-1608', tag: 'SaaS',
+    name: 'Microsoft Cloud for Manufacturing',
+    desc: 'Manufacturing industry cloud connecting OT and IT — digital twins, predictive maintenance, supply chain visibility.',
+    use: 'Smart factory programs, Industry 4.0 initiatives, end-to-end manufacturing operations platform.',
+    doc: 'https://learn.microsoft.com/en-us/industry/manufacturing/'
+  }
+];
+
+// ============================================================
+// RENDER LOGIC
+// ============================================================
+function renderCatalog() {
+  const root = document.getElementById('catalog');
+  let html = '';
+
+  CATEGORIES.forEach(cat => {
+    const services = SERVICES.filter(s => s.cat === cat.id);
+    html += `
+      <section class="category-section" data-cat="${cat.id}" id="cat-${cat.id}">
+        <div class="category-header">
+          <div>
+            <div class="category-label">${cat.label} / ${services.length} services</div>
+            <div class="category-name">${cat.name.replace(cat.italic, `<em>${cat.italic}</em>`)}</div>
+          </div>
+          <div class="category-blurb">${cat.blurb}</div>
+        </div>
+        <div class="card-grid">
+          ${services.map((s, i) => `
+            <article class="service-card" data-name="${s.name.toLowerCase()}" data-desc="${(s.desc + ' ' + s.use).toLowerCase()}" data-cat="${s.cat}">
+              <div class="card-top">
+                <span class="service-code">${s.code}</span>
+                <span class="service-tag tag-${s.tag.toLowerCase()}">${s.tag}</span>
+              </div>
+              <h3 class="service-name">${s.name}</h3>
+              <p class="service-desc">${s.desc}</p>
+              <div class="usecase-block">
+                <span class="usecase-label">— Use it for</span>
+                ${s.use}
+              </div>
+              <div class="card-footer">
+                <a href="${s.doc}" target="_blank" rel="noopener" class="doc-link">Read docs</a>
+                <span class="card-id">№ ${String(i+1).padStart(2,'0')}</span>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      </section>
+    `;
+  });
+
+  root.innerHTML = html;
+}
+
+// ============================================================
+// SEARCH + FILTER
+// ============================================================
+let activeCategory = 'all';
+let activeSearch = '';
+
+function applyFilters() {
+  const cards = document.querySelectorAll('.service-card');
+  const sections = document.querySelectorAll('.category-section');
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const matchesCat = activeCategory === 'all' || card.dataset.cat === activeCategory;
+    const matchesSearch = !activeSearch ||
+      card.dataset.name.includes(activeSearch) ||
+      card.dataset.desc.includes(activeSearch);
+    const show = matchesCat && matchesSearch;
+    card.classList.toggle('hidden', !show);
+    if (show) visibleCount++;
+  });
+
+  // Hide empty sections
+  sections.forEach(sec => {
+    const anyVisible = sec.querySelectorAll('.service-card:not(.hidden)').length > 0;
+    sec.style.display = anyVisible ? '' : 'none';
+  });
+
+  document.getElementById('visibleCount').textContent = visibleCount;
+  document.getElementById('emptyState').classList.toggle('show', visibleCount === 0);
+}
+
+// ============================================================
+// EVENT WIRING
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  renderCatalog();
+
+  document.getElementById('searchInput').addEventListener('input', (e) => {
+    activeSearch = e.target.value.trim().toLowerCase();
+    applyFilters();
+  });
+
+  document.querySelectorAll('.cat-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeCategory = pill.dataset.cat;
+      applyFilters();
+      // Smooth scroll to the section when a specific category is selected
+      if (activeCategory !== 'all') {
+        const target = document.getElementById('cat-' + activeCategory);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+});
+</script>
+
+</body>
+</html>
